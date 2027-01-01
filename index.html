@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campus Loop</title><link rel="stylesheet" href="/style.css"></head>
+<body><header><span>◩　Campus Loop</span><div class="row"><span id="who"></span><button class="secondary" id="logout" hidden>退出</button></div></header>
+<h1>Campus Loop</h1><p>让闲置物品在校园里找到下一个主人。</p>
+<div id="notice" role="alert"></div>
+<details id="access" hidden><summary>登录或注册</summary>
+<form id="auth"><label>用户名<input id="name" required maxlength="32" autocomplete="username"></label>
+<label>密码<input id="password" type="password" minlength="8" required autocomplete="current-password"></label>
+<div class="row"><button value="login">登录</button><button value="register" id="register" class="secondary">注册</button></div></form></details>
+
+<details id="compose" hidden><summary>＋ 发布闲置</summary>
+<form id="editor">
+<label>物品名称<input id="title" required maxlength="70"></label>
+<div class="row">
+<label>类别<select id="category"><option>书籍</option><option>数码</option><option>生活</option><option>运动</option></select></label>
+<label>价格（元）<input id="price" type="number" min="0" max="99999" step=".01" required></label>
+</div>
+<label>成色与交接地点<textarea id="info" required maxlength="400" rows="3" placeholder="例如：九成新，图书馆东门交接"></textarea></label>
+<button>发布物品</button>
+</form></details>
+<div class="row"><input id="search" type="search" placeholder="搜索物品、描述或交接地点" aria-label="搜索">
+<select id="kind" aria-label="物品类别"><option>全部分类</option><option>书籍</option><option>数码</option><option>生活</option><option>运动</option></select>
+<select id="scope" aria-label="物品状态"><option>全部物品</option><option>可预约</option><option>我发布的</option><option>我预约的</option></select></div>
+<div id="list"></div>
+<p><small>示例商品仅供浏览 · 站内不处理支付</small></p>
+
+<script src="/app.js"></script></body></html>
